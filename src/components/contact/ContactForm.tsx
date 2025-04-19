@@ -1,45 +1,63 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Send } from "lucide-react";
+
+const sheetUrl = import.meta.env.VITE_SHEET_URL;
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
   });
 
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real implementation, this would send the form data to a server
-    console.log('Form submitted:', formData);
-    setFormSubmitted(true);
-    
-    // Reset form after submission
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
-    
-    // Reset form status after 5 seconds
-    setTimeout(() => {
-      setFormSubmitted(false);
-    }, 5000);
+
+    // Data is send to the google sheet
+    setIsSubmitting(true);
+    fetch(sheetUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `Name=${formData.name}&Email=${formData.email}$Phone=${formData.phone}&Subject=${formData.subject}&Message=${formData.message}`,
+    })
+      .then((res) => res.text())
+      .then(() => {
+        setFormSubmitted(true);
+        // Reset form after submission
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        });
+        // Reset form status after 5 seconds
+        setTimeout(() => {
+          setFormSubmitted(false);
+        }, 5000);
+      })
+      .catch((error) => console.log(error))
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
@@ -50,19 +68,37 @@ const ContactForm = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-6 text-center"
         >
-          <svg className="h-12 w-12 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          <svg
+            className="h-12 w-12 text-green-500 mx-auto mb-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
           </svg>
           <h3 className="text-lg font-semibold mb-2">Thank You!</h3>
-          <p>Your message has been sent successfully. We'll get back to you soon.</p>
+          <p>
+            Your message has been sent successfully. We'll get back to you soon.
+          </p>
         </motion.div>
       ) : (
         <form onSubmit={handleSubmit}>
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
-          
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">
+            Send Us a Message
+          </h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Your Name
               </label>
               <input
@@ -75,9 +111,12 @@ const ContactForm = () => {
                 required
               />
             </div>
-            
+
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Email Address
               </label>
               <input
@@ -91,10 +130,13 @@ const ContactForm = () => {
               />
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="phone"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Phone Number
               </label>
               <input
@@ -107,9 +149,12 @@ const ContactForm = () => {
                 required
               />
             </div>
-            
+
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="subject"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Subject
               </label>
               <select
@@ -129,9 +174,12 @@ const ContactForm = () => {
               </select>
             </div>
           </div>
-          
+
           <div className="mb-6">
-            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="message"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Your Message
             </label>
             <textarea
@@ -144,13 +192,16 @@ const ContactForm = () => {
               required
             ></textarea>
           </div>
-          
+
           <button
+            disabled={isSubmitting}
             type="submit"
-            className="bg-cyan-600 text-white hover:bg-cyan-700 px-6 py-3 rounded-md font-medium inline-flex items-center transition-colors"
+            className={`bg-cyan-600 text-white hover:bg-cyan-700 px-6 py-3 rounded-md font-medium inline-flex items-center transition-colors ${
+              isSubmitting ? "disabled" : ""
+            }`}
           >
             <Send className="mr-2 h-4 w-4" />
-            Send Message
+            {isSubmitting ? "Sending..." : "Send Message"}
           </button>
         </form>
       )}

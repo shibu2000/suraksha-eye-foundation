@@ -5,7 +5,6 @@ import Video from 'yet-another-react-lightbox/plugins/video';
 import "yet-another-react-lightbox/styles.css";
 import { motion } from 'framer-motion';
 
-// Add images and videos
 const media = [
   {
     type: "image",
@@ -16,7 +15,7 @@ const media = [
   },
   {
     type: "video",
-    src: "https://www.w3schools.com/html/mov_bbb.mp4", // Sample video URL
+    src: "https://www.w3schools.com/html/mov_bbb.mp4",
     width: 1280,
     height: 720,
     title: "Surgical Procedure Video"
@@ -56,16 +55,17 @@ const GalleryPage = () => {
 
   return (
     <div>
-      <section className="pt-24 pb-16 bg-cyan-700 text-white">
+      {/* Hero Section */}
+      <section className="pt-24 pb-16 bg-cyan-800 text-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center">
             <motion.h1
               className="text-4xl md:text-5xl font-bold mb-6"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              Instagram-Style Gallery
+              Our Mission in Action: Free Eye Care for All
             </motion.h1>
             <motion.p
               className="text-lg text-cyan-100"
@@ -73,12 +73,13 @@ const GalleryPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              A blend of images and videos showcasing our vision and mission.
+              Through these glimpses, witness how our foundation has brought light to countless lives by offering free eye checkups, cataract surgeries, community outreach camps, and awareness drives.
             </motion.p>
           </div>
         </div>
       </section>
 
+      {/* Gallery Section */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <motion.div
@@ -122,6 +123,7 @@ const GalleryPage = () => {
             />
           </motion.div>
 
+          {/* Lightbox for full view */}
           <Lightbox
             open={index >= 0}
             index={index}

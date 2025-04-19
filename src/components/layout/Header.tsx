@@ -52,7 +52,8 @@ const Header = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center">
-            <Eye className={`h-8 w-8 ${isScrolled ? 'text-cyan-600' : 'text-white'}`} />
+            {/* <Eye className={`h-8 w-8 ${isScrolled ? 'text-cyan-600' : 'text-white'}`} /> */}
+            <img src="/assets/images/sef.png" alt="logo" className='h-8 w-8' />
             <div className="ml-2">
               <h1 className={`font-bold text-xl ${isScrolled ? 'text-cyan-700' : 'text-white'}`}>Suraksha</h1>
               <p className={`text-xs ${isScrolled ? 'text-cyan-600' : 'text-cyan-100'}`}>Eye Foundation</p>
