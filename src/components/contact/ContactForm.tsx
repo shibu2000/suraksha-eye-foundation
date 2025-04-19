@@ -36,7 +36,7 @@ const ContactForm = () => {
     fetch(sheetUrl, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `Name=${formData.name}&Email=${formData.email}$Phone=${formData.phone}&Subject=${formData.subject}&Message=${formData.message}`,
+      body: `Name=${formData.name}&Email=${formData.email}&Phone=${formData.phone}&Subject=${formData.subject}&Message=${formData.message}`,
     })
       .then((res) => res.text())
       .then(() => {
