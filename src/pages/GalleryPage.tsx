@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import PhotoAlbum from 'react-photo-album';
+import Lightbox from 'yet-another-react-lightbox';
+import Video from 'yet-another-react-lightbox/plugins/video';
+import "yet-another-react-lightbox/styles.css";
+import { motion } from 'framer-motion';
+
+// Add images and videos
+const media = [
+  {
+    type: "image",
+    src: "https://images.pexels.com/photos/5726794/pexels-photo-5726794.jpeg",
+    width: 1600,
+    height: 900,
+    title: "Cataract Surgery"
+  },
+  {
+    type: "video",
+    src: "https://www.w3schools.com/html/mov_bbb.mp4", // Sample video URL
+    width: 1280,
+    height: 720,
+    title: "Surgical Procedure Video"
+  },
+  {
+    type: "image",
+    src: "https://images.pexels.com/photos/5726706/pexels-photo-5726706.jpeg",
+    width: 1600,
+    height: 2400,
+    title: "Eye Examination"
+  },
+  {
+    type: "video",
+    src: "https://www.w3schools.com/html/movie.mp4",
+    width: 1200,
+    height: 900,
+    title: "Patient Care"
+  },
+  {
+    type: "image",
+    src: "https://images.pexels.com/photos/5726838/pexels-photo-5726838.jpeg",
+    width: 1600,
+    height: 1200,
+    title: "Community Outreach"
+  },
+  {
+    type: "video",
+    src: "https://www.w3schools.com/html/movie.mp4",
+    width: 1280,
+    height: 720,
+    title: "Awareness Campaign"
+  }
+];
+
+const GalleryPage = () => {
+  const [index, setIndex] = useState(-1);
+
+  return (
+    <div>
+      <section className="pt-24 pb-16 bg-cyan-700 text-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.h1
+              className="text-4xl md:text-5xl font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              Instagram-Style Gallery
+            </motion.h1>
+            <motion.p
+              className="text-lg text-cyan-100"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              A blend of images and videos showcasing our vision and mission.
+            </motion.p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <PhotoAlbum
+              layout="masonry"
+              photos={media.map((item) => ({
+                src: item.src,
+                width: item.width,
+                height: item.height,
+                title: item.title,
+                type: item.type
+              }))}
+              spacing={10}
+              columns={(containerWidth) => Math.max(2, Math.floor(containerWidth / 250))}
+              renderPhoto={({ photo, wrapperStyle, imageProps }) => (
+                <div style={{ ...wrapperStyle, position: "relative" }}>
+                  {photo.type === "video" ? (
+                    <video
+                      src={photo.src}
+                      className="w-full h-auto rounded-lg shadow-md"
+                      muted
+                      loop
+                      autoPlay
+                    />
+                  ) : (
+                    <img
+                      {...imageProps}
+                      className="rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-end p-4">
+                    <h3 className="text-white font-medium">{photo.title}</h3>
+                  </div>
+                </div>
+              )}
+              onClick={({ index }) => setIndex(index)}
+            />
+          </motion.div>
+
+          <Lightbox
+            open={index >= 0}
+            index={index}
+            close={() => setIndex(-1)}
+            slides={media.map(({ src, type, title }) => {
+              if (type === "video") {
+                return { type: "video", title, sources: [{ src, type: "video/mp4" }] };
+              }
+              return { src, title };
+            })}
+            plugins={[Video]}
+          />
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default GalleryPage;
