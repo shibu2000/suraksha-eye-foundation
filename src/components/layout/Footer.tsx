@@ -1,5 +1,13 @@
-import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, Eye } from 'lucide-react';
+import { Link } from "react-router-dom";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Mail,
+  Phone,
+  MapPin,
+  Eye,
+} from "lucide-react";
 
 const Footer = () => {
   return (
@@ -16,52 +24,74 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-sm text-cyan-100 mb-4">
-              Providing free eye care services to those in need since 2010. Our mission is to eliminate preventable blindness and provide quality eye care to all.
+              Providing free eye care services to those in need since 2010. Our
+              mission is to eliminate preventable blindness and provide quality
+              eye care to all.
             </p>
             <div className="flex space-x-4 mt-4">
-              <a href="#" className="text-cyan-200 hover:text-white transition">
+              <a href="https://www.facebook.com/share/18gvpsebQr" target="_blank" className="text-cyan-200 hover:text-white transition">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-cyan-200 hover:text-white transition">
+              <a href="https://www.instagram.com/suraksha_eye_foundation?igsh=MW04ZjJodTFrY3BtZA==" target="_blank" className="text-cyan-200 hover:text-white transition">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-cyan-200 hover:text-white transition">
+              {/* <a href="#" className="text-cyan-200 hover:text-white transition">
                 <Twitter size={20} />
-              </a>
+              </a> */}
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-white">Quick Links</h3>
+            <h3 className="text-lg font-semibold mb-4 text-white">
+              Quick Links
+            </h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/about" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/about"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/services"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   Our Services
                 </Link>
               </li>
               <li>
-                <Link to="/eye-camps" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/eye-camps"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   Eye Camps
                 </Link>
               </li>
               <li>
-                <Link to="/testimonials" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/testimonials"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   Testimonials
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/faq"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-cyan-200 hover:text-white transition text-sm">
+                <Link
+                  to="/contact"
+                  className="text-cyan-200 hover:text-white transition text-sm"
+                >
                   Contact Us
                 </Link>
               </li>
@@ -70,9 +100,13 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-white">Our Services</h3>
+            <h3 className="text-lg font-semibold mb-4 text-white">
+              Our Services
+            </h3>
             <ul className="space-y-2">
-              <li className="text-cyan-200 text-sm">Painless Cataract Surgery</li>
+              <li className="text-cyan-200 text-sm">
+                Painless Cataract Surgery
+              </li>
               <li className="text-cyan-200 text-sm">Free Eye Checkups</li>
               <li className="text-cyan-200 text-sm">Glaucoma Treatment</li>
               <li className="text-cyan-200 text-sm">Retina Treatment</li>
@@ -83,19 +117,26 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-white">Contact Us</h3>
+            <h3 className="text-lg font-semibold mb-4 text-white">
+              Contact Us
+            </h3>
             <div className="space-y-3">
               <div className="flex items-start">
-                <MapPin className="h-5 w-5 text-cyan-200 mr-2 mt-0.5" />
-                <p className="text-sm text-cyan-100">123 Eye Care Street, Kolkata, West Bengal, India - 700001</p>
+                <MapPin className="h-5 w-5 text-cyan-200 mr-2 mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-cyan-100">
+                  Mollar Gate, Rampur, Santoshpur, Maheshtala,
+                  West Bengal, Kolkata, India, West Bengal
+                </p>
               </div>
               <div className="flex items-center">
-                <Phone className="h-5 w-5 text-cyan-200 mr-2" />
-                <p className="text-sm text-cyan-100">+91 7003938391 / +91 6290 341 500</p>
+                <Phone className="h-5 w-5 text-cyan-200 mr-2 flex-shrink-0" />
+                <p className="text-sm text-cyan-100">
+                  +91 7003938391 / +91 6290341500
+                </p>
               </div>
               <div className="flex items-center">
-                <Mail className="h-5 w-5 text-cyan-200 mr-2" />
-                <p className="text-sm text-cyan-100">info@surakshaeye.org</p>
+                <Mail className="h-5 w-5 text-cyan-200 mr-2 flex-shrink-0" />
+                <p className="text-sm text-cyan-100">surakshaeyefoundation01@gmail.com</p>
               </div>
             </div>
           </div>
@@ -103,12 +144,27 @@ const Footer = () => {
 
         <div className="border-t border-cyan-800 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-xs text-cyan-300">&copy; {new Date().getFullYear()} Suraksha Eye Foundation. All rights reserved.</p>
+            <p className="text-xs text-cyan-300">
+              &copy; {new Date().getFullYear()} Suraksha Eye Foundation. All
+              rights reserved.
+            </p>
             <div className="mt-4 md:mt-0">
               <ul className="flex space-x-4 text-xs text-cyan-300">
-                <li><a href="#" className="hover:text-white transition">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition">Cookie Policy</a></li>
+                <li>
+                  <a href="#" className="hover:text-white transition">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition">
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition">
+                    Cookie Policy
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

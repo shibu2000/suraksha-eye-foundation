@@ -17,6 +17,8 @@ import TestimonialsPage from "./pages/TestimonialsPage";
 import FaqPage from "./pages/FaqPage";
 import GalleryPage from "./pages/GalleryPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
+import WhatsAppButton from "./components/home/WhatsAppButton";
+import ComingSoon from "./pages/ComingSoon";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,6 +42,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+            <Route path="/register-patient" element={<ComingSoon />} />
             <Route path="/eye-camps" element={<EyeCampsPage />} />
             <Route path="/donate" element={<DonatePage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -50,6 +53,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      <WhatsAppButton />
     </Router>
   );
 }

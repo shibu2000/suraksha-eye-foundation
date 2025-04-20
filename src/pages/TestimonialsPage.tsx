@@ -74,7 +74,7 @@ const TestimonialsPage = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.id}
@@ -123,7 +123,7 @@ const TestimonialsPage = () => {
               we'd love to hear from you. Your story could inspire others to seek the care they need.
             </p>
             <a 
-              href="mailto:stories@surakshaeye.org"
+              href="mailto:surakshaeyefoundation01@gmail.com"
               className="bg-cyan-600 text-white hover:bg-cyan-700 px-6 py-3 rounded-md font-medium inline-block transition-colors"
             >
               Submit Your Story

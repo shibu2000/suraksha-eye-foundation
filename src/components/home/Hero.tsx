@@ -47,7 +47,7 @@ const Hero = () => {
             </motion.div>
           </div>
           
-          <div className="md:w-1/2">
+          {/* <div className="md:w-1/2">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -79,7 +79,7 @@ const Hero = () => {
                 </div>
               </div>
             </motion.div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

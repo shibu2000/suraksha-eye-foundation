@@ -31,7 +31,7 @@ const DonationOptions = () => {
                   <img 
                     src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" 
                     alt="Donation QR Code" 
-                    className="w-48 h-48"
+                    className="w-48 object-contain"
                   />
                 </div>
                 

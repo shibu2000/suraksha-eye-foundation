@@ -34,7 +34,7 @@ const Header = () => {
     { title: 'Home', path: '/' },
     { title: 'About', path: '/about' },
     { title: 'Services', path: '/services' },
-    { title: 'Eye Camps', path: '/eye-camps' },
+    // { title: 'Eye Camps', path: '/eye-camps' },
     { title: 'Gallery', path: '/gallery' },
     { title: 'Testimonials', path: '/testimonials' },
     { title: 'FAQ', path: '/faq' },
@@ -53,7 +53,8 @@ const Header = () => {
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center">
             {/* <Eye className={`h-8 w-8 ${isScrolled ? 'text-cyan-600' : 'text-white'}`} /> */}
-            <img src="/assets/images/sef.png" alt="logo" className='h-8 w-8' />
+            {/* <img src="/assets/images/sef.png" alt="logo" className='h-8 w-8' /> */}
+            <img src="/sef-logo.jpg" alt="logo" className='h-14 w-14 rounded-full object-cover' />
             <div className="ml-2">
               <h1 className={`font-bold text-xl ${isScrolled ? 'text-cyan-700' : 'text-white'}`}>Suraksha</h1>
               <p className={`text-xs ${isScrolled ? 'text-cyan-600' : 'text-cyan-100'}`}>Eye Foundation</p>

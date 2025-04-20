@@ -1,53 +1,67 @@
-import { useState } from 'react';
-import PhotoAlbum from 'react-photo-album';
-import Lightbox from 'yet-another-react-lightbox';
-import Video from 'yet-another-react-lightbox/plugins/video';
+import { useState } from "react";
+import PhotoAlbum from "react-photo-album";
+import Lightbox from "yet-another-react-lightbox";
+import Video from "yet-another-react-lightbox/plugins/video";
 import "yet-another-react-lightbox/styles.css";
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 const media = [
   {
     type: "image",
-    src: "https://images.pexels.com/photos/5726794/pexels-photo-5726794.jpeg",
+    src: "/assets/images/surgery1.jpg",
     width: 1600,
     height: 900,
-    title: "Cataract Surgery"
+    title: "Cataract Surgery",
   },
   {
     type: "video",
-    src: "https://www.w3schools.com/html/mov_bbb.mp4",
+    src: "/assets/videos/surgery-video1.mp4",
     width: 1280,
     height: 720,
-    title: "Surgical Procedure Video"
+    title: "Surgical Procedure Video",
   },
   {
     type: "image",
-    src: "https://images.pexels.com/photos/5726706/pexels-photo-5726706.jpeg",
+    src: "/assets/images/surgery2.jpg",
     width: 1600,
     height: 2400,
-    title: "Eye Examination"
+    title: "Eye Examination",
   },
   {
     type: "video",
-    src: "https://www.w3schools.com/html/movie.mp4",
+    src: "/assets/videos/surgery-video2.mp4",
     width: 1200,
     height: 900,
-    title: "Patient Care"
+    title: "Patient Care",
   },
   {
     type: "image",
-    src: "https://images.pexels.com/photos/5726838/pexels-photo-5726838.jpeg",
+    src: "/assets/images/surgery3.jpg",
     width: 1600,
     height: 1200,
-    title: "Community Outreach"
+    title: "Community Outreach",
+  },
+  {
+    type: "image",
+    src: "/assets/images/surgery4.jpg",
+    width: 1600,
+    height: 1200,
+    title: "Community Outreach",
+  },
+  {
+    type: "image",
+    src: "/assets/images/surgery5.jpg",
+    width: 1600,
+    height: 1200,
+    title: "Community Outreach",
   },
   {
     type: "video",
-    src: "https://www.w3schools.com/html/movie.mp4",
+    src: "/assets/videos/surgery-video3.mp4",
     width: 1280,
     height: 720,
-    title: "Awareness Campaign"
-  }
+    title: "Awareness Campaign",
+  },
 ];
 
 const GalleryPage = () => {
@@ -65,7 +79,7 @@ const GalleryPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              Our Mission in Action: Free Eye Care for All
+              Our Mission in Action: Free Eye Care
             </motion.h1>
             <motion.p
               className="text-lg text-cyan-100"
@@ -73,7 +87,9 @@ const GalleryPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Through these glimpses, witness how our foundation has brought light to countless lives by offering free eye checkups, cataract surgeries, community outreach camps, and awareness drives.
+              Through these glimpses, witness how our foundation has brought
+              light to countless lives by offering free eye checkups, cataract
+              surgeries, community outreach camps, and awareness drives.
             </motion.p>
           </div>
         </div>
@@ -94,10 +110,12 @@ const GalleryPage = () => {
                 width: item.width,
                 height: item.height,
                 title: item.title,
-                type: item.type
+                type: item.type,
               }))}
               spacing={10}
-              columns={(containerWidth) => Math.max(2, Math.floor(containerWidth / 250))}
+              columns={(containerWidth) =>
+                Math.max(2, Math.floor(containerWidth / 250))
+              }
               renderPhoto={({ photo, wrapperStyle, imageProps }) => (
                 <div style={{ ...wrapperStyle, position: "relative" }}>
                   {photo.type === "video" ? (
@@ -111,7 +129,7 @@ const GalleryPage = () => {
                   ) : (
                     <img
                       {...imageProps}
-                      className="rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
+                      className="rounded-lg shadow-md transition-transform duration-300 hover:scale-105 object-cover"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-end p-4">
@@ -130,7 +148,11 @@ const GalleryPage = () => {
             close={() => setIndex(-1)}
             slides={media.map(({ src, type, title }) => {
               if (type === "video") {
-                return { type: "video", title, sources: [{ src, type: "video/mp4" }] };
+                return {
+                  type: "video",
+                  title,
+                  sources: [{ src, type: "video/mp4" }],
+                };
               }
               return { src, title };
             })}

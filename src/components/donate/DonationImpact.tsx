@@ -60,7 +60,7 @@ const DonationImpact = () => {
           ))}
         </div>
         
-        <div className="mt-12 p-6 bg-white rounded-lg shadow-md max-w-3xl mx-auto">
+        {/* <div className="mt-12 p-6 bg-white rounded-lg shadow-md max-w-3xl mx-auto">
           <h3 className="text-xl font-bold text-gray-800 mb-4">Tax Benefits</h3>
           <p className="text-gray-700 mb-4">
             All donations to Suraksha Eye Foundation are eligible for tax benefits under Section 80G of the Income Tax Act.
@@ -70,7 +70,7 @@ const DonationImpact = () => {
             For any questions about tax benefits or to request a donation receipt, please contact us at
             <a href="mailto:donations@surakshaeye.org" className="font-medium hover:underline"> donations@surakshaeye.org</a>
           </p>
-        </div>
+        </div> */}
       </div>
     </section>
   );
