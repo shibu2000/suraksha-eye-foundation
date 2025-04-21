@@ -34,7 +34,6 @@ const Header = () => {
     { title: 'Home', path: '/' },
     { title: 'About', path: '/about' },
     { title: 'Services', path: '/services' },
-    // { title: 'Eye Camps', path: '/eye-camps' },
     { title: 'Gallery', path: '/gallery' },
     { title: 'Testimonials', path: '/testimonials' },
     { title: 'FAQ', path: '/faq' },
@@ -42,26 +41,25 @@ const Header = () => {
   ];
 
   return (
-    <header 
+    <header
       className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/95 backdrop-blur-sm shadow-md py-2' 
+        isScrolled
+          ? 'bg-white/95 backdrop-blur-sm shadow-md py-2'
           : 'bg-transparent py-4'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center">
-            {/* <Eye className={`h-8 w-8 ${isScrolled ? 'text-cyan-600' : 'text-white'}`} /> */}
-            {/* <img src="/assets/images/sef.png" alt="logo" className='h-8 w-8' /> */}
-            <img src="/sef-logo.jpg" alt="logo" className='h-14 w-14 rounded-full object-cover' />
+            <img src="/sef-logo.jpg" alt="logo" className="h-14 w-14 rounded-full object-cover" />
             <div className="ml-2">
-              <h1 className={`font-bold text-xl ${isScrolled ? 'text-cyan-700' : 'text-white'}`}>Suraksha</h1>
-              <p className={`text-xs ${isScrolled ? 'text-cyan-600' : 'text-cyan-100'}`}>Eye Foundation</p>
+              <h1 className={`font-bold text-2xl ${isScrolled ? 'text-cyan-700' : 'text-white'}`}>Suraksha</h1>
+              <p className={`text-xs ${isScrolled ? 'text-cyan-600' : 'text-cyan-100'}`}>Eye Foundation Trust</p>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center space-x-6">
+          {/* Desktop and tablet menu */}
+          <nav className="hidden lg:flex items-center space-x-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -83,8 +81,9 @@ const Header = () => {
             </Link>
           </nav>
 
+          {/* Mobile toggle button */}
           <button
-            className={`md:hidden ${isScrolled ? 'text-gray-700' : 'text-white'}`}
+            className={`lg:hidden ${isScrolled ? 'text-gray-700' : 'text-white'}`}
             onClick={toggleMenu}
             aria-label="Toggle menu"
           >
@@ -93,20 +92,21 @@ const Header = () => {
         </div>
       </div>
 
+      {/* Mobile Menu */}
       <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          isMenuOpen ? 'max-h-screen bg-white/95 backdrop-blur-sm shadow-lg' : 'max-h-0'
+        className={`lg:hidden transition-all duration-300 overflow-hidden mt-2 ${
+          isMenuOpen
+            ? 'h-screen bg-white/95 backdrop-blur-sm shadow-lg'
+            : 'h-0'
         }`}
       >
-        <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <div className="container mx-auto px-4 py-4 flex flex-col justify-center items-center space-y-4">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className={`text-sm font-medium transition block py-2 ${
-                location.pathname === link.path
-                  ? 'text-cyan-600'
-                  : 'text-gray-700'
+              className={`text-sm font-medium transition block py-2 text-center ${
+                location.pathname === link.path ? 'text-cyan-600' : 'text-gray-700'
               }`}
             >
               {link.title}

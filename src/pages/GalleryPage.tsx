@@ -8,10 +8,17 @@ import { motion } from "framer-motion";
 const media = [
   {
     type: "image",
-    src: "/assets/images/surgery1.jpg",
+    src: "/assets/images/cvbeyrsdqzwvepxbxl8g.webp",
     width: 1600,
     height: 900,
     title: "Cataract Surgery",
+  },
+  {
+    type: "image",
+    src: "/assets/images/npsbko0ueyev0hcqkmet.webp",
+    width: 1280,
+    height: 720,
+    title: "Eye treatment",
   },
   {
     type: "video",
@@ -22,7 +29,7 @@ const media = [
   },
   {
     type: "image",
-    src: "/assets/images/surgery2.jpg",
+    src: "/assets/images/olsc6krsuxuehloognle.webp",
     width: 1600,
     height: 2400,
     title: "Eye Examination",
@@ -36,21 +43,21 @@ const media = [
   },
   {
     type: "image",
-    src: "/assets/images/surgery3.jpg",
+    src: "/assets/images/surge.webp",
     width: 1600,
     height: 1200,
     title: "Community Outreach",
   },
   {
     type: "image",
-    src: "/assets/images/surgery4.jpg",
+    src: "/assets/images/uvx7qszobdwjbvncwfqs.webp",
     width: 1600,
     height: 1200,
     title: "Community Outreach",
   },
   {
     type: "image",
-    src: "/assets/images/surgery5.jpg",
+    src: "/assets/images/zyuef7tngxqfuuw8ca6y.webp",
     width: 1600,
     height: 1200,
     title: "Community Outreach",
@@ -128,6 +135,7 @@ const GalleryPage = () => {
                     />
                   ) : (
                     <img
+                      loading="lazy"
                       {...imageProps}
                       className="rounded-lg shadow-md transition-transform duration-300 hover:scale-105 object-cover"
                     />

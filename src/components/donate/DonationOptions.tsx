@@ -1,7 +1,25 @@
 import { motion } from 'framer-motion';
 import { Landmark, QrCode, Smartphone, CreditCard } from 'lucide-react';
+import { useState } from 'react';
 
 const DonationOptions = () => {
+  // State to manage button text after copying
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (text: string) => {
+    // Copy the text to clipboard
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        setCopied(true); // Change button text to "Copied!" after successful copy
+        setTimeout(() => {
+          setCopied(false); // Reset back to "Copy" after a few seconds
+        }, 2000); // Reset after 2 seconds
+      })
+      .catch((err) => {
+        console.error('Failed to copy text: ', err);
+      });
+  };
+
   return (
     <section className="py-16 bg-white">
       <div className="container mx-auto px-4">
@@ -64,8 +82,11 @@ const DonationOptions = () => {
               
               <div className="bg-gray-100 p-4 rounded-lg flex items-center justify-between">
                 <p className="font-mono text-gray-800 font-medium">donate@surakshaeye</p>
-                <button className="text-cyan-600 hover:text-cyan-700 font-medium">
-                  Copy
+                <button 
+                  className="text-cyan-600 hover:text-cyan-700 font-medium"
+                  onClick={() => handleCopy('donate@surakshaeye')} // Pass UPI ID to copy function
+                >
+                  {copied ? 'Copied!' : 'Copy'}
                 </button>
               </div>
             </motion.div>

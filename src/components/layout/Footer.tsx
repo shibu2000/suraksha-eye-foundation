@@ -29,10 +29,18 @@ const Footer = () => {
               eye care to all.
             </p>
             <div className="flex space-x-4 mt-4">
-              <a href="https://www.facebook.com/share/18gvpsebQr" target="_blank" className="text-cyan-200 hover:text-white transition">
+              <a
+                href="https://www.facebook.com/share/18gvpsebQr"
+                target="_blank"
+                className="text-cyan-200 hover:text-white transition"
+              >
                 <Facebook size={20} />
               </a>
-              <a href="https://www.instagram.com/suraksha_eye_foundation?igsh=MW04ZjJodTFrY3BtZA==" target="_blank" className="text-cyan-200 hover:text-white transition">
+              <a
+                href="https://www.instagram.com/suraksha_eye_foundation?igsh=MW04ZjJodTFrY3BtZA=="
+                target="_blank"
+                className="text-cyan-200 hover:text-white transition"
+              >
                 <Instagram size={20} />
               </a>
               {/* <a href="#" className="text-cyan-200 hover:text-white transition">
@@ -124,8 +132,8 @@ const Footer = () => {
               <div className="flex items-start">
                 <MapPin className="h-5 w-5 text-cyan-200 mr-2 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-cyan-100">
-                  Mollar Gate, Rampur, Santoshpur, Maheshtala,
-                  West Bengal, Kolkata, India, West Bengal
+                  Mollar Gate, Rampur, Santoshpur, Maheshtala, West Bengal,
+                  Kolkata, India, West Bengal
                 </p>
               </div>
               <div className="flex items-center">
@@ -136,7 +144,9 @@ const Footer = () => {
               </div>
               <div className="flex items-center">
                 <Mail className="h-5 w-5 text-cyan-200 mr-2 flex-shrink-0" />
-                <p className="text-sm text-cyan-100">surakshaeyefoundation01@gmail.com</p>
+                <p className="text-sm text-cyan-100">
+                  surakshaeyefoundation01@gmail.com
+                </p>
               </div>
             </div>
           </div>
@@ -144,10 +154,20 @@ const Footer = () => {
 
         <div className="border-t border-cyan-800 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-xs text-cyan-300">
+            <p className="text-xs text-cyan-300 text-center md:text-left">
               &copy; {new Date().getFullYear()} Suraksha Eye Foundation. All
-              rights reserved.
+              rights reserved. <br className="block md:hidden" />
+              <span className="text-cyan-400"> Developed by </span>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white text-cyan-200 underline transition"
+              >
+                Techshift Technology
+              </a>
             </p>
+
             <div className="mt-4 md:mt-0">
               <ul className="flex space-x-4 text-xs text-cyan-300">
                 <li>

@@ -21,3 +21,26 @@ body {
 .pattern-size-2 {
   background-size: calc(20 * 1px) calc(20 * 1px);
 }
+
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #25D366; /* WhatsApp green */
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #1ebe5d; /* Slightly darker for hover */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+body {
+  scrollbar-color: #25D366 #f1f1f1; /* thumb, track */
+  scrollbar-width: thin;
+}

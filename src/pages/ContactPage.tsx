@@ -15,7 +15,7 @@ const ContactPage = () => {
           </div>
 
           <div className="mt-12">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">
+            <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
               Our Location
             </h2>
             <div className="h-96 bg-gray-200 rounded-lg overflow-hidden">
