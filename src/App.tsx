@@ -51,7 +51,7 @@ function App() {
             <Route path="/faq" element={<FaqPage />} />
           </Routes>
         </main>
-        {/* <Footer /> */}
+        <Footer />
       </div>
       <WhatsAppButton />
     </Router>
