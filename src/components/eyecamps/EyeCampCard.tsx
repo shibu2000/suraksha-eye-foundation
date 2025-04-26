@@ -46,9 +46,9 @@ const EyeCampCard = ({ location, date, patientsServed, image, index }: EyeCampPr
         </div>
         
         <div className="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
-          <button className="text-cyan-600 font-medium hover:text-cyan-700 transition-colors text-sm">
+          {/* <button className="text-cyan-600 font-medium hover:text-cyan-700 transition-colors text-sm">
             View Gallery
-          </button>
+          </button> */}
           
           <div className="flex -space-x-2">
             {[1, 2, 3].map((_, i) => (

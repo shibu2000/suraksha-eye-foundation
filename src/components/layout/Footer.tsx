@@ -132,8 +132,7 @@ const Footer = () => {
               <div className="flex items-start">
                 <MapPin className="h-5 w-5 text-cyan-200 mr-2 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-cyan-100">
-                  Mollar Gate, Rampur, Santoshpur, Maheshtala, West Bengal,
-                  Kolkata, India, West Bengal
+                  {import.meta.env.VITE_ADDRESS}
                 </p>
               </div>
               <div className="flex items-center">

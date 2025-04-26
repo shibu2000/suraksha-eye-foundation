@@ -69,6 +69,13 @@ const media = [
     height: 720,
     title: "Awareness Campaign",
   },
+  {
+    type: "image",
+    src: "/assets/images/gkm1krp8emlidbh3atnh.webp",
+    width: 1600,
+    height: 1200,
+    title: "Community Outreach",
+  },
 ];
 
 const GalleryPage = () => {

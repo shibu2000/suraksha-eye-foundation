@@ -13,9 +13,9 @@ const FounderStory = () => {
             className="flex justify-center"
           >
             <img
-              src="https://images.pexels.com/photos/5327656/pexels-photo-5327656.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+              src="/assets/images/pinaki-das.webp"
               alt="Dr. Akash Gupta, Founder of Suraksha Eye Foundation"
-              className="rounded-lg shadow-lg max-w-sm w-full h-auto" // Reduced size here
+              className="rounded-lg shadow-lg max-w-sm w-full h-[500px] object-cover" // Reduced size here
               loading="lazy"
             />
           </motion.div>
@@ -34,25 +34,29 @@ const FounderStory = () => {
             </div>
 
             <p className="text-gray-700 mb-4">
-              Dr. Akash Gupta founded Suraksha Eye Foundation in 2010 with a
-              simple yet powerful vision: to bring quality eye care to everyone,
-              regardless of their financial situation.
+              Pinaki Das, BSc Optom, OD (UK),
+              settlor of Suraksha Eye Foundation and one of its trustees.
             </p>
 
             <p className="text-gray-700 mb-4">
-              After witnessing countless cases of preventable blindness in rural
-              West Bengal during his early medical career, Dr. Gupta was
-              determined to make a difference. He realized that many people were
-              losing their vision simply because they couldn't afford proper
-              treatment or didn't have access to quality eye care facilities.
+              Suraksha Eye Foundation was established in 2021 with a clear
+              mission: to make quality eye care accessible to all, regardless of
+              financial background.
             </p>
 
             <p className="text-gray-700 mb-4">
-              Starting with a small clinic and a team of dedicated volunteers,
-              Suraksha Eye Foundation began organizing free eye camps in
-              underserved areas. Over the years, we've grown to serve thousands
-              of patients annually while maintaining our commitment to providing
-              compassionate, high-quality care to those in need.
+              Inspired by the growing number of preventable blindness cases he
+              encountered in rural West Bengal, Pinaki Das was driven to create
+              a solution. He observed that many individuals were losing their
+              vision simply due to lack of access and affordability.
+            </p>
+
+            <p className="text-gray-700 mb-4">
+              What began as a modest clinic with a few dedicated volunteers has
+              now grown into a trusted organization that serves thousands each
+              year. Through free eye camps and a patient-first approach,
+              Suraksha Eye Foundation remains committed to delivering
+              compassionate, high-quality eye care where it’s needed most.
             </p>
 
             <blockquote className="italic text-cyan-700 border-l-4 border-cyan-600 pl-4 my-6">
@@ -60,7 +64,7 @@ const FounderStory = () => {
               to pay. At Suraksha, we're committed to restoring vision and
               hope."
               <footer className="text-gray-600 mt-2">
-                — Dr. Akash Gupta, Founder
+                — Dr. Pinaki Das, Founder
               </footer>
             </blockquote>
           </motion.div>

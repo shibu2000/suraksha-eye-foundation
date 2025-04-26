@@ -30,10 +30,7 @@ const ContactInfo = () => {
           <MapPin className="h-6 w-6 text-cyan-600 mr-4 mt-1" />
           <div>
             <h3 className="font-medium text-gray-800 mb-1">Address</h3>
-            <p className="text-gray-600">
-              Mollar Gate, Rampur, Santoshpur, Maheshtala,
-              <br /> West Bengal, Kolkata, India, West Bengal
-            </p>
+            <p className="text-gray-600">{import.meta.env.VITE_ADDRESS}</p>
           </div>
         </div>
 
@@ -42,7 +39,7 @@ const ContactInfo = () => {
           <div>
             <h3 className="font-medium text-gray-800 mb-1">Opening Hours</h3>
             <div className="text-gray-600">
-              <div className="grid grid-cols-2 gap-0">
+              <div className="grid grid-cols-2 gap-2">
                 <p>Monday to Friday:</p>
                 <p>9:00 AM - 6:00 PM</p>
                 <p>Saturday:</p>

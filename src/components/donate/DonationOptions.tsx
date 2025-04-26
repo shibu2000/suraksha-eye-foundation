@@ -47,7 +47,7 @@ const DonationOptions = () => {
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <div className="bg-gray-100 p-4 rounded-lg">
                   <img 
-                    src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" 
+                    src="/assets/images/suraksha-donate-qr.webp" 
                     alt="Donation QR Code" 
                     className="w-48 object-contain"
                   />
@@ -81,10 +81,10 @@ const DonationOptions = () => {
               </p>
               
               <div className="bg-gray-100 p-4 rounded-lg flex items-center justify-between">
-                <p className="font-mono text-gray-800 font-medium">donate@surakshaeye</p>
+                <p className="font-mono text-gray-800 font-medium">8017542921@ybl</p>
                 <button 
                   className="text-cyan-600 hover:text-cyan-700 font-medium"
-                  onClick={() => handleCopy('donate@surakshaeye')} // Pass UPI ID to copy function
+                  onClick={() => handleCopy('8017542921@ybl')} // Pass UPI ID to copy function
                 >
                   {copied ? 'Copied!' : 'Copy'}
                 </button>
@@ -114,19 +114,21 @@ const DonationOptions = () => {
                 </div>
                 <div className="flex justify-between">
                   <p className="text-gray-600">Account Number:</p>
-                  <p className="text-gray-800 font-medium">123456789012</p>
+                  <p className="text-gray-800 font-medium">8568201000228
+                  </p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-gray-600">IFSC Code:</p>
-                  <p className="text-gray-800 font-medium">SBIN0012345</p>
+                  <p className="text-gray-800 font-medium"> CNRB0008568
+                  </p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-gray-600">Bank:</p>
-                  <p className="text-gray-800 font-medium">State Bank of India</p>
+                  <p className="text-gray-800 font-medium">Canara Bank</p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-gray-600">Branch:</p>
-                  <p className="text-gray-800 font-medium">Kolkata Main</p>
+                  <p className="text-gray-800 font-medium">Govindpur, Kolkata</p>
                 </div>
               </div>
             </motion.div>

@@ -71,7 +71,7 @@ const EyeCampsPage = () => {
         </div>
       </section>
       
-      <UpcomingCamps />
+      {/* <UpcomingCamps /> */}
     </div>
   );
 };

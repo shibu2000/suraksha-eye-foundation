@@ -5,28 +5,28 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 const testimonials = [
   {
     id: 1,
-    name: 'Priya Sharma',
-    age: 67,
-    image: 'https://images.pexels.com/photos/3812743/pexels-photo-3812743.jpeg?auto=compress&cs=tinysrgb&w=600',
+    name: 'Arup Mondal',
+    age: 26,
+    image: '/assets/images/testimonials/arup.jpg',
     quote: 'After struggling with poor vision for years, Suraksha Eye Foundation changed my life with their free cataract surgery. Now I can see my grandchildren clearly again!',
-    location: 'Kolkata, West Bengal'
+    location: 'Medinipur, West Bengal'
   },
   {
     id: 2,
-    name: 'Rajesh Kumar',
-    age: 58,
-    image: 'https://images.pexels.com/photos/834863/pexels-photo-834863.jpeg?auto=compress&cs=tinysrgb&w=600',
+    name: 'Subarna Ghorai',
+    age: 24,
+    image: '/assets/images/testimonials/subarna.jpg',
     quote: 'I attended one of their eye camps in my village and discovered I had early-stage glaucoma. The doctors provided immediate treatment, which saved my vision.',
-    location: 'Burdwan, West Bengal'
+    location: 'Medinipur, West Bengal'
   },
-  {
-    id: 3,
-    name: 'Ananya Das',
-    age: 12,
-    image: 'https://images.pexels.com/photos/3662803/pexels-photo-3662803.jpeg?auto=compress&cs=tinysrgb&w=600',
-    quote: 'I received free glasses through their school program. Now I can read the blackboard clearly and my grades have improved a lot!',
-    location: 'Howrah, West Bengal'
-  }
+  // {
+  //   id: 3,
+  //   name: 'Ananya Das',
+  //   age: 12,
+  //   image: 'https://images.pexels.com/photos/3662803/pexels-photo-3662803.jpeg?auto=compress&cs=tinysrgb&w=600',
+  //   quote: 'I received free glasses through their school program. Now I can read the blackboard clearly and my grades have improved a lot!',
+  //   location: 'Howrah, West Bengal'
+  // }
 ];
 
 const TestimonialSlider = () => {
@@ -34,7 +34,7 @@ const TestimonialSlider = () => {
   const [autoplay, setAutoplay] = useState(true);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     
     if (autoplay) {
       interval = setInterval(() => {
@@ -87,7 +87,7 @@ const TestimonialSlider = () => {
                 </div>
                 
                 <div className="md:w-2/3 md:pl-8">
-                  <p className="text-gray-700 text-lg italic mb-6">
+                  <p className="text-gray-700 text-md italic mb-6">
                     "{testimonials[current].quote}"
                   </p>
                   

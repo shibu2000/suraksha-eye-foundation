@@ -13,6 +13,10 @@ body {
   @apply text-gray-800;
 }
 
+.container{
+  max-width: 1440px !important;
+}
+
 .pattern-dots {
   background-image: radial-gradient(currentColor 1px, transparent 1px);
   background-size: calc(10 * 1px) calc(10 * 1px);

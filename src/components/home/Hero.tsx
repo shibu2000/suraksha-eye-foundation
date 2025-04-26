@@ -17,9 +17,9 @@ const Hero = () => {
               transition={{ duration: 0.6 }}
               className="max-w-xl"
             >
-              <div className="bg-orange-500 text-white rounded-full px-4 py-1 text-sm inline-block mb-4">
+              {/* <div className="bg-orange-500 text-white rounded-full px-4 py-1 text-sm inline-block mb-4">
                 Free Eye Checkup for 40+ and Students
-              </div>
+              </div> */}
               <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4 text-white">
                 Bringing Clear Vision to Everyone
               </h1>

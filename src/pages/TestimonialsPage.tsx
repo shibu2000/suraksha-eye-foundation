@@ -6,7 +6,7 @@ const testimonials = [
   {
     id: 1,
     name: "Arup Mondal",
-    age: 23,
+    age: 26,
     image: "/assets/images/testimonials/arup.jpg",
     quote:
       "After struggling with poor vision for years, Suraksha Eye Foundation changed my life with their free cataract surgery. Now I can see my grandchildren clearly again!",
@@ -16,7 +16,7 @@ const testimonials = [
   {
     id: 2,
     name: "Subarna Ghorai",
-    age: 23,
+    age: 24,
     image: "/assets/images/testimonials/subarna.jpg",
     quote:
       "I attended one of their eye camps in my village and discovered I had early-stage glaucoma. The doctors provided immediate treatment, which saved my vision.",
