@@ -53,7 +53,7 @@ const CallToAction = () => {
             <h3 className="text-2xl font-semibold mb-6">Need Eye Care?</h3>
             <p className="mb-6 text-cyan-100">
               If you or someone you know needs eye care services, get in touch with us.
-              We provide free eye checkups for seniors (40+) and students.
+              We are here to help everyone in need.
             </p>
             
             <div className="bg-white bg-opacity-5 rounded-lg p-6 mb-6">
@@ -61,15 +61,7 @@ const CallToAction = () => {
               <ul className="space-y-2 text-cyan-100">
                 <li className="flex items-center">
                   <span className="h-2 w-2 bg-orange-400 rounded-full mr-2"></span>
-                  Seniors aged 40 and above
-                </li>
-                <li className="flex items-center">
-                  <span className="h-2 w-2 bg-orange-400 rounded-full mr-2"></span>
-                  School and college students
-                </li>
-                <li className="flex items-center">
-                  <span className="h-2 w-2 bg-orange-400 rounded-full mr-2"></span>
-                  Low-income households
+                  Everyone is eligible
                 </li>
               </ul>
             </div>

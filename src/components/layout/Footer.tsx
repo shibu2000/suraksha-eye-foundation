@@ -24,7 +24,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-sm text-cyan-100 mb-4">
-              Providing free eye care services to those in need since 2010. Our
+              Providing free eye care services to those in need since 2021. Our
               mission is to eliminate preventable blindness and provide quality
               eye care to all.
             </p>
@@ -71,14 +71,14 @@ const Footer = () => {
                   Our Services
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   to="/eye-camps"
                   className="text-cyan-200 hover:text-white transition text-sm"
                 >
                   Eye Camps
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link
                   to="/testimonials"
@@ -129,12 +129,12 @@ const Footer = () => {
               Contact Us
             </h3>
             <div className="space-y-3">
-              <div className="flex items-start">
+              {/* <div className="flex items-start">
                 <MapPin className="h-5 w-5 text-cyan-200 mr-2 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-cyan-100">
                   {import.meta.env.VITE_ADDRESS}
                 </p>
-              </div>
+              </div> */}
               <div className="flex items-center">
                 <Phone className="h-5 w-5 text-cyan-200 mr-2 flex-shrink-0" />
                 <p className="text-sm text-cyan-100">
@@ -156,6 +156,8 @@ const Footer = () => {
             <p className="text-xs text-cyan-300 text-center md:text-left">
               &copy; {new Date().getFullYear()} Suraksha Eye Foundation. All
               rights reserved. <br className="block md:hidden" />
+            </p>
+            <p className="text-xs text-cyan-300 text-center md:text-left">
               <span className="text-cyan-400"> Developed by </span>
               <a
                 href="#"

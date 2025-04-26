@@ -76,7 +76,7 @@ const FaqPage = () => {
       <FaqHero />
 
       <section className="py-16 bg-white border px-8 lg:px-24">
-        <div className="container mx-auto px-4 max-w-4xl">
+        <div className="container mx-auto px-0 md:px-4 max-w-4xl">
           <FaqAccordion title="General Questions" faqs={generalFaqs} />
           <FaqAccordion title="Treatment & Procedures" faqs={treatmentFaqs} />
           <FaqAccordion title="Donations & Support" faqs={donationFaqs} />

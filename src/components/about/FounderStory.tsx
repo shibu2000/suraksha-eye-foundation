@@ -1,13 +1,31 @@
 import { motion } from "framer-motion";
+import { useMediaQuery } from "react-responsive";
+
+const animationVariants = {
+  hidden: { opacity: 0, x: -30 },
+  visible: { opacity: 1, x: 0 },
+  hiddenMobile: { opacity: 0, y: 20 }, // Use y-axis for mobile to avoid horizontal shifts
+  visibleMobile: { opacity: 1, y: 0 },
+};
 
 const FounderStory = () => {
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+
   return (
     <section className="py-16 bg-white">
-      <div className="container mx-auto px-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 items-center">
+      <div className="container mx-auto px-4 md:px-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={
+              isMobile
+                ? animationVariants.hiddenMobile
+                : animationVariants.hidden
+            }
+            whileInView={
+              isMobile
+                ? animationVariants.visibleMobile
+                : animationVariants.visible
+            }
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
             className="flex justify-center"
@@ -21,8 +39,16 @@ const FounderStory = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={
+              isMobile
+                ? animationVariants.hiddenMobile
+                : animationVariants.hidden
+            }
+            whileInView={
+              isMobile
+                ? animationVariants.visibleMobile
+                : animationVariants.visible
+            }
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
@@ -34,8 +60,8 @@ const FounderStory = () => {
             </div>
 
             <p className="text-gray-700 mb-4">
-              Pinaki Das, BSc Optom, OD (UK),
-              settlor of Suraksha Eye Foundation and one of its trustees.
+              Pinaki Das, BSc Optom, OD (UK), settlor of Suraksha Eye Foundation
+              and one of its trustees.
             </p>
 
             <p className="text-gray-700 mb-4">

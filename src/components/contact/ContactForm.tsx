@@ -13,8 +13,61 @@ const ContactForm = () => {
     message: "",
   });
 
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const validate = () => {
+    const newErrors: typeof errors = {
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: "",
+    };
+    let isValid = true;
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required.";
+      isValid = false;
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+      isValid = false;
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid.";
+      isValid = false;
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required.";
+      isValid = false;
+    } else if (!/^[0-9]{10,15}$/.test(formData.phone)) {
+      newErrors.phone = "Phone number is invalid.";
+      isValid = false;
+    }
+
+    if (!formData.subject.trim()) {
+      newErrors.subject = "Please select a subject.";
+      isValid = false;
+    }
+
+    if (!formData.message.trim() || formData.message.length < 10) {
+      newErrors.message = "Message should be at least 10 characters.";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -26,13 +79,19 @@ const ContactForm = () => {
       ...prev,
       [name]: value,
     }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "", // Clear error while typing
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validate()) return;
 
-    // Data is sent to the google sheet
     setIsSubmitting(true);
+
     fetch(sheetUrl, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -41,7 +100,6 @@ const ContactForm = () => {
       .then((res) => res.text())
       .then(() => {
         setFormSubmitted(true);
-        // Reset form after submission
         setFormData({
           name: "",
           email: "",
@@ -49,19 +107,18 @@ const ContactForm = () => {
           subject: "",
           message: "",
         });
-        // Reset form status after 5 seconds
         setTimeout(() => {
           setFormSubmitted(false);
         }, 5000);
       })
-      .catch((error) => console.log(error))
+      .catch((error) => console.error(error))
       .finally(() => {
         setIsSubmitting(false);
       });
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 md:p-8">
+    <div className="bg-white rounded-xl shadow-md p-6 md:p-8">
       {formSubmitted ? (
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -80,12 +137,10 @@ const ContactForm = () => {
               strokeLinejoin="round"
               strokeWidth="2"
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path>
+            />
           </svg>
           <h3 className="text-lg font-semibold mb-2">Thank You!</h3>
-          <p>
-            Your message has been sent successfully. We'll get back to you soon.
-          </p>
+          <p>Your message has been sent successfully. We'll get back to you soon.</p>
         </motion.div>
       ) : (
         <form onSubmit={handleSubmit}>
@@ -107,10 +162,12 @@ const ContactForm = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
+                className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
                 placeholder="Enter your full name"
-                required
               />
+              {errors.name && (
+                <p className="text-red-500 text-xs mt-1">{errors.name}</p>
+              )}
             </div>
 
             <div>
@@ -126,10 +183,12 @@ const ContactForm = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
+                className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
                 placeholder="Enter your email address"
-                required
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1">{errors.email}</p>
+              )}
             </div>
           </div>
 
@@ -147,10 +206,12 @@ const ContactForm = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
+                className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
                 placeholder="Enter your phone number"
-                required
               />
+              {errors.phone && (
+                <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
+              )}
             </div>
 
             <div>
@@ -165,8 +226,7 @@ const ContactForm = () => {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
-                required
+                className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
               >
                 <option value="">Select a subject</option>
                 <option value="Appointment">Book an Appointment</option>
@@ -175,6 +235,9 @@ const ContactForm = () => {
                 <option value="Eye Camp">Eye Camp Request</option>
                 <option value="Other">Other</option>
               </select>
+              {errors.subject && (
+                <p className="text-red-500 text-xs mt-1">{errors.subject}</p>
+              )}
             </div>
           </div>
 
@@ -191,17 +254,19 @@ const ContactForm = () => {
               value={formData.message}
               onChange={handleChange}
               rows={5}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
+              className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
               placeholder="Write your message here"
-              required
             ></textarea>
+            {errors.message && (
+              <p className="text-red-500 text-xs mt-1">{errors.message}</p>
+            )}
           </div>
 
           <button
             disabled={isSubmitting}
             type="submit"
             className={`bg-cyan-600 text-white hover:bg-cyan-700 px-6 py-3 rounded-md font-medium inline-flex items-center transition-colors ${
-              isSubmitting ? "disabled" : ""
+              isSubmitting ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
             <Send className="mr-2 h-4 w-4" />
